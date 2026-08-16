@@ -1,0 +1,19 @@
+{
+  "name": "dnsbatch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Batch DNS resolver for A and CNAME records with CSV output.",
+  "bin": {
+    "dnsbatch": "./src/cli.ts"
+  },
+  "scripts": {
+    "check": "node --experimental-strip-types --check src/csv.ts && node --experimental-strip-types --check src/resolver.ts && node --experimental-strip-types --check src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/resolver.test.ts"
+  },
+  "author": "5f29yVL",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.6"
+  }
+}
