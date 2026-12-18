@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { toCsv } from '../src/csv.ts';
 import type { DnsRecord } from '../src/csv.ts';
 import { isDomainName, parseDomainList, parseTypes } from '../src/resolver.ts';
+import { parseCliArgs } from '../src/cli.ts';
 
 const NEWLINE = String.fromCharCode(10);
 const QUOTE = String.fromCharCode(34);
@@ -46,4 +47,16 @@ test('toCsv quotes values with commas', () => {
 
 test('toCsv writes only the header for no rows', () => {
   assert.equal(toCsv([]), 'domain,type,value,status,detail' + NEWLINE);
+});
+
+test('parseCliArgs reads options', () => {
+  const options = parseCliArgs(['domains.txt', '--types', 'a,cname', '--timeout', '2500', '--concurrency', '3']);
+  assert.equal(options.input, 'domains.txt');
+  assert.deepEqual(options.types, ['A', 'CNAME']);
+  assert.equal(options.timeoutMs, 2500);
+  assert.equal(options.concurrency, 3);
+});
+
+test('parseCliArgs rejects a missing file', () => {
+  assert.throws(() => parseCliArgs(['--types', 'A']), /missing domains file/);
 });
